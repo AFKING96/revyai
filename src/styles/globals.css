@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-paper: #F6F4EF;
+    --bg-paper-card: #F3F0EA;
+    --bg-lavender-paper: #ECE7F4;
+    --navy-deep: #17142F;
+    --navy-muted: #4A4D68;
+    --purple-deep: #53168F;
+    --purple-primary: #6E02CC;
+    --purple-paper: #7E2CE8;
+    --lime-marker: #DDF932;
+    --electric-blue: #02A0FB;
+    --royal-blue: #0159E3;
+    --cyan-accent: #04D5EA;
+    --turquoise-accent: #05CDAE;
+  }
+
+  html {
+    direction: rtl;
+    lang: ar;
+    font-family: 'Alexandria', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--navy-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-paper);
+    color: var(--navy-deep);
+    overflow-x: hidden;
+    position: relative;
+  }
+}
+
+/* Lightweight CSS-only warm paper background (zero SVG feTurbulence CPU rasterization) */
+.paper-grain-bg {
+  background-color: #F6F4EF;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(124, 42, 232, 0.045) 0%, transparent 38%),
+    radial-gradient(circle at 86% 36%, rgba(124, 42, 232, 0.035) 0%, transparent 34%),
+    radial-gradient(circle at 20% 72%, rgba(0, 210, 255, 0.03) 0%, transparent 36%),
+    radial-gradient(rgba(23, 26, 56, 0.03) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 16px 16px;
+}
+
+/* Textured purple paper surface */
+.purple-paper-texture {
+  background-color: #7725DF;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(164, 92, 255, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 78% 72%, rgba(82, 18, 152, 0.5) 0%, transparent 60%);
+}
+
+/* Deep purple CTA torn paper surface */
+.purple-cta-texture {
+  background-color: #6319B8;
+  background-image:
+    radial-gradient(circle at 18% 40%, rgba(139, 61, 255, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 82% 65%, rgba(70, 14, 138, 0.62) 0%, transparent 55%);
+}
+
+/* Warm off-white torn paper card surface */
+.warm-paper-surface {
+  background-color: #F2EFE9;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(235, 230, 221, 0.28) 100%);
+}
+
+/* Subtle lavender paper surface for How Revy Works */
+.lavender-paper-surface {
+  background-color: #EAE5F3;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(226, 218, 240, 0.45) 100%);
+}
+
+/* Single-pass lightweight drop shadows for torn-paper silhouettes */
+.paper-shadow {
+  filter: drop-shadow(0 8px 16px rgba(23, 26, 56, 0.08));
+}
+
+.paper-shadow-lg {
+  filter: drop-shadow(0 14px 24px rgba(23, 26, 56, 0.11));
+}
+
+/* Zero-JS GPU-composited Hero entrance animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+  }
+}
