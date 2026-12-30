@@ -4,6 +4,7 @@ import { ScrollPath } from '@/components/scroll-path/ScrollPath';
 import { HeroSection } from '@/components/hero/HeroSection';
 import type { ModalKind } from '@/components/ui/ActionModal';
 import type { HealthcareServiceItem } from '@/data/services';
+import RevyLayer from '@/revy/RevyLayer';
 
 const BelowFoldSections = lazy(
   () => import('@/components/layout/BelowFoldSections'),
@@ -62,7 +63,9 @@ export const App: React.FC = () => {
         data-mascot-layer
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-30"
-      />
+      >
+        <RevyLayer />
+      </div>
 
       {modalKind && (
         <Suspense fallback={null}>

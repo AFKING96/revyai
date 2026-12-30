@@ -116,3 +116,15 @@
     animation: none;
   }
 }
+
+/* ---------- Revy mascot layer (intro, walker on the road, speech bubbles) ---------- */
+@theme {
+  --color-ink: #17142F;
+  --color-paper: #F6F4EF;
+  --color-lime: #DDF932;
+  --color-brand-500: #7E2CE8;
+  --color-brand-600: #6E02CC;
+  --color-brand-700: #5B12B0;
+  --color-brand-800: #53168F;
+  --shadow-soft: 0 18px 40px -18px rgba(40, 20, 90, 0.28);
+}

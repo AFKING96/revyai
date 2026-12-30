@@ -1,0 +1,32 @@
+/* Revy's speech bubble and the page lock while the intro plays. */
+body.intro-lock { overflow: hidden; touch-action: none; }
+@layer components {
+.bubble {
+  background: #fff;
+  color: #17142F;
+  font-weight: 700;
+  border-radius: 1rem;
+  padding: 0.625rem 1rem;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 18px 40px -18px rgba(40, 20, 90, 0.28);
+  border: 2px solid #17142F;
+  white-space: normal;
+  width: max-content;
+  max-width: min(240px, 70vw);
+  text-align: center;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: var(--tail, 50%);
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 2px solid #17142F;
+  border-bottom: 2px solid #17142F;
+  transform: rotate(45deg);
+}
+@media (min-width: 768px) { .bubble { font-size: 14px; max-width: 320px; } }
+}

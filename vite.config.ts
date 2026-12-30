@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 
 /**
  * Automatically injects <link rel="preload"> for the hashed Hero LCP image
@@ -23,8 +24,8 @@ function preloadHeroLcpPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadHeroLcpPlugin()],
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), tailwindcss(), preloadHeroLcpPlugin(), ...(mode === 'single' ? [viteSingleFile()] : [])],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -34,14 +35,17 @@ export default defineConfig({
     host: true,
     port: Number(process.env.VITE_PORT) || 5173,
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'motion-vendor': ['framer-motion'],
+  build:
+    mode === 'single'
+      ? { outDir: 'dist-single', assetsInlineLimit: 100000000, cssCodeSplit: false }
+      : {
+          rollupOptions: {
+            output: {
+              manualChunks: {
+                'react-vendor': ['react', 'react-dom'],
+                'motion-vendor': ['framer-motion'],
+              },
+            },
+          },
         },
-      },
-    },
-  },
-});
+}));
